@@ -119,6 +119,18 @@ return [
         'areas_label' => 'kabupaten/kota',
     ],
 
+    'client-area' => [
+        'title' => 'Dokumentasi Klien',
+        'lead' => 'Detail proyek Randoan di wilayah ini.',
+        'client' => 'Klien',
+        'product' => 'Produk',
+        'year' => 'Tahun',
+        'photo' => 'Foto',
+        'coming_soon' => 'Dokumentasi segera hadir',
+        'coming_soon_note' => 'Halaman dokumentasi untuk wilayah ini sedang disiapkan. Hubungi kami untuk informasi lebih lanjut.',
+        'contact_cta' => 'Tanya langsung',
+    ],
+
     'contact' => [
         'title' => 'Kontak',
         'lead' => 'Hubungi kami untuk informasi layanan, penawaran, dan kunjungan ke lokasi produksi.',

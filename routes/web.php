@@ -1,3 +1,4 @@
+
 <?php
 
 use App\Http\Controllers\ArticleController;
@@ -28,36 +29,68 @@ Route::get('/', function (Request $request) {
         ?? $request->getPreferredLanguage(config('randoan.locales'))
         ?? config('randoan.default_locale');
 
-    if (! in_array($locale, config('randoan.locales'), true)) {
+    if (!in_array($locale, config('randoan.locales'), true)) {
         $locale = config('randoan.default_locale');
     }
 
-    return redirect()->route($locale.'.home');
+    return redirect()->route($locale . '.home');
 })->name('root');
 
 foreach (config('randoan.locales') as $locale) {
     Route::prefix($locale)
-        ->name($locale.'.')
+        ->name($locale . '.')
         ->middleware(SetLocale::class)
         ->group(function () use ($segments, $locale) {
-            $s = fn (string $key) => $segments[$key][$locale];
 
-            Route::get('/', [HomeController::class, 'index'])->name('home');
-            Route::get($s('history'), [PageController::class, 'history'])->name('history');
-            Route::get($s('vision'), [PageController::class, 'vision'])->name('vision');
-            Route::get($s('structure'), [PageController::class, 'structure'])->name('structure');
-            Route::get($s('products'), [ProductController::class, 'index'])->name('products');
-            Route::get($s('products').'/{product}', [ProductController::class, 'show'])->name('product');
-            Route::get($s('services'), [PageController::class, 'services'])->name('services');
-            Route::get($s('gallery'), [PageController::class, 'gallery'])->name('gallery');
-            Route::get($s('articles'), [ArticleController::class, 'index'])->name('articles');
-            Route::get($s('articles').'/{article}', [ArticleController::class, 'show'])->name('article');
-            Route::get($s('clients'), [PageController::class, 'clients'])->name('clients');
-            Route::get($s('contact'), [PageController::class, 'contact'])->name('contact');
+            $s = fn(string $key) => $segments[$key][$locale];
+
+            Route::get('/', [HomeController::class, 'index'])
+                ->name('home');
+
+            Route::get($s('history'), [PageController::class, 'history'])
+                ->name('history');
+
+            Route::get($s('vision'), [PageController::class, 'vision'])
+                ->name('vision');
+
+            Route::get($s('structure'), [PageController::class, 'structure'])
+                ->name('structure');
+
+            Route::get($s('products'), [ProductController::class, 'index'])
+                ->name('products');
+
+            Route::get($s('products') . '/{product}', [ProductController::class, 'show'])
+                ->name('product');
+
+            Route::get($s('services'), [PageController::class, 'services'])
+                ->name('services');
+
+            Route::get($s('gallery'), [PageController::class, 'gallery'])
+                ->name('gallery');
+
+            Route::get($s('articles'), [ArticleController::class, 'index'])
+                ->name('articles');
+
+            Route::get($s('articles') . '/{article}', [ArticleController::class, 'show'])
+                ->name('article');
+
+            Route::get($s('clients'), [PageController::class, 'clients'])
+                ->name('clients');
+
+            Route::get($s('clients') . '/{province}/{area}', [PageController::class, 'clientArea'])
+                ->where([
+                    'province' => '[a-z0-9-]+',
+                    'area' => '[a-z0-9-]+',
+                ])
+                ->name('client-area');
+
+            Route::get($s('contact'), [PageController::class, 'contact'])
+                ->name('contact');
         });
 }
 
-Route::get('sitemap.xml', SitemapController::class)->name('sitemap');
+Route::get('sitemap.xml', SitemapController::class)
+    ->name('sitemap');
 
 $legacy = [
     'sejarah' => '/id/sejarah',
@@ -82,7 +115,9 @@ foreach ($legacy as $from => $to) {
 }
 
 Route::get('{slug}', function (string $slug) {
-    $article = Article::query()->where('slug->id', $slug)->first();
+    $article = Article::query()
+        ->where('slug->id', $slug)
+        ->first();
 
     abort_unless($article, 404);
 

@@ -30,7 +30,16 @@
                         @if ($region['areas'])
                             <ul class="mt-4 flex flex-wrap gap-2">
                                 @foreach ($region['areas'] as $area)
-                                    <li class="rounded-full bg-paper px-3 py-1 text-xs text-ink-soft">{{ $area }}</li>
+                                    @php
+                                        $provinceSlug = Illuminate\Support\Str::slug($region['province']['id']);
+                                        $areaSlug = Illuminate\Support\Str::slug($area);
+                                    @endphp
+                                    <li>
+                                        <a href="{{ route($locale.'.client-area', ['province' => $provinceSlug, 'area' => $areaSlug]) }}"
+                                           class="inline-block rounded-full bg-paper px-3 py-1 text-xs text-ink-soft transition hover:bg-primary-50 hover:text-primary-600">
+                                            {{ $area }}
+                                        </a>
+                                    </li>
                                 @endforeach
                             </ul>
                         @endif
