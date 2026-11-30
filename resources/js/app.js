@@ -1,6 +1,3 @@
-import '@fontsource-variable/inter';
-import '@fontsource-variable/space-grotesk';
-
 import Swiper from 'swiper';
 import { Navigation, Pagination } from 'swiper/modules';
 import 'swiper/css';
@@ -82,19 +79,6 @@ function initMotion() {
             scrollTrigger: { trigger: el, start: 'top 90%', once: true },
             onUpdate: () => {
                 el.textContent = Math.round(state.value).toLocaleString(document.documentElement.lang);
-            },
-        });
-    });
-
-    gsap.utils.toArray('[data-parallax]').forEach((el) => {
-        gsap.to(el, {
-            yPercent: 8,
-            ease: 'none',
-            scrollTrigger: {
-                trigger: el.parentElement,
-                start: 'top bottom',
-                end: 'bottom top',
-                scrub: true,
             },
         });
     });
