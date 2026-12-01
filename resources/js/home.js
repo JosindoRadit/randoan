@@ -10,32 +10,6 @@ gsap.registerPlugin(ScrollTrigger);
   const mm = gsap.matchMedia();
 
   mm.add('(prefers-reduced-motion: no-preference)', () => {
-    /* 1. Hero: kubus apung menutup foto, lalu lepas satu per satu */
-    const mosaic = document.querySelector('[data-mosaic]');
-    if (mosaic) {
-      const small = innerWidth < 700;
-      const cols = small ? 6 : 12;
-      const rows = small ? 10 : 7;
-      const colors = ['#0b2b38', '#123c4d', '#c6281d', '#123c4d', '#0b2b38'];
-      mosaic.style.setProperty('--cols', cols);
-      mosaic.style.setProperty('--rows', rows);
-      for (let i = 0; i < cols * rows; i++) {
-        const cube = document.createElement('div');
-        cube.className = 'rh-cube';
-        cube.style.background = colors[Math.floor(Math.random() * colors.length)];
-        mosaic.appendChild(cube);
-      }
-      gsap.to(mosaic.children, {
-        scale: 0,
-        opacity: 0,
-        duration: 0.7,
-        ease: 'power2.in',
-        delay: 0.35,
-        stagger: { each: 0.011, from: 'random' },
-        onComplete: () => mosaic.remove(),
-      });
-    }
-
     /* Parallax foto hero */
     gsap.to('[data-hero-media]', {
       yPercent: 12,

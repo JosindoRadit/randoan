@@ -73,56 +73,48 @@
         {{ __('ui.misc.skip_to_content') }}
     </a>
 
-    <header class="{{ $isHome ? 'site-header--overlay' : '' }}" x-data="{ navOpen: false }">
-        <div class="wp-top">
-            <div class="container-x wp-top-inner">
-                <a href="{{ locale_route('home') }}" class="wp-logo" aria-label="{{ $brand }}">
-                    <img src="{{ asset('/images/logo.png') }}" alt="{{ $brand }}">
-                </a>
-                <div class="wp-top-meta">
+    <header class="site-header {{ $isHome ? 'site-header--overlay' : '' }}" x-data="{ navOpen: false }">
+        <div class="container-x wp-header-inner">
+            <a href="{{ locale_route('home') }}" class="wp-logo" aria-label="{{ $brand }}">
+                <img src="{{ asset('/images/logo.png') }}" alt="{{ $brand }}">
+            </a>
+
+            <ul id="wp-main-nav" class="wp-nav" :class="navOpen ? 'is-open' : ''" aria-label="{{ __('ui.nav.menu') }}">
+                <li><a href="{{ locale_route('home') }}">{{ __('ui.nav.home') }}</a></li>
+                <li>
+                    <button type="button" aria-haspopup="true">{{ __('ui.nav.about') }}</button>
+                    <div class="wp-dropdown">
+                        <a href="{{ locale_route('history') }}">{{ __('ui.nav.history') }}</a>
+                        <a href="{{ locale_route('vision') }}">{{ __('ui.nav.vision') }}</a>
+                        <a href="{{ locale_route('structure') }}">{{ __('ui.nav.structure') }}</a>
+                    </div>
+                </li>
+                <li>
+                    <button type="button" aria-haspopup="true">{{ __('ui.nav.products') }}</button>
+                    <div class="wp-dropdown">
+                        <a href="{{ locale_route('products') }}">{{ __('ui.cta.all_products') }}</a>
+                        @foreach ($productsNav as $navProduct)
+                            <a href="{{ locale_route('product', $navProduct) }}">{{ $navProduct->getTranslation('name', $locale) }}</a>
+                        @endforeach
+                    </div>
+                </li>
+                <li><a href="{{ locale_route('services') }}">{{ __('ui.nav.services') }}</a></li>
+                <li><a href="{{ locale_route('gallery') }}">{{ __('ui.nav.gallery') }}</a></li>
+                <li><a href="{{ locale_route('articles') }}">{{ __('ui.nav.articles') }}</a></li>
+                <li><a href="{{ locale_route('clients') }}">{{ __('ui.nav.clients') }}</a></li>
+                <li><a href="{{ locale_route('contact') }}" class="wp-nav-cta">{{ __('ui.nav.contact') }}</a></li>
+            </ul>
+
+            <div class="wp-header-right">
+                <div class="wp-top-meta wp-lang" role="group" aria-label="{{ __('ui.nav.menu') }}">
                     @foreach (config('randoan.locales') as $alt)
-                        <a href="{{ switch_locale_url($alt) }}" hreflang="{{ $alt }}" @if ($alt === $locale) style="font-weight:700;color:var(--color-primary-600)" @endif>{{ strtoupper($alt) }}</a>
-                        @if (! $loop->last)<span class="sep">|</span>@endif
+                        <a href="{{ switch_locale_url($alt) }}" hreflang="{{ $alt }}" class="{{ $alt === $locale ? 'is-active' : '' }}" @if ($alt === $locale) aria-current="true" @endif>{{ strtoupper($alt) }}</a>
                     @endforeach
                 </div>
-            </div>
-        </div>
 
-        <div class="wp-navbar">
-            <div class="container-x wp-nav-inner">
                 <button type="button" class="wp-nav-toggle" @click="navOpen = ! navOpen" :aria-expanded="navOpen" aria-controls="wp-main-nav">
                     {{ __('ui.nav.menu') }} ☰
                 </button>
-
-                <ul id="wp-main-nav" class="wp-nav" :class="navOpen ? 'is-open' : ''" aria-label="{{ __('ui.nav.menu') }}">
-                    <li><a href="{{ locale_route('home') }}">{{ __('ui.nav.home') }}</a></li>
-                    <li>
-                        <button type="button">{{ __('ui.nav.about') }}</button>
-                        <div class="wp-dropdown">
-                            <a href="{{ locale_route('history') }}">{{ __('ui.nav.history') }}</a>
-                            <a href="{{ locale_route('vision') }}">{{ __('ui.nav.vision') }}</a>
-                            <a href="{{ locale_route('structure') }}">{{ __('ui.nav.structure') }}</a>
-                        </div>
-                    </li>
-                    <li>
-                        <button type="button">{{ __('ui.nav.products') }}</button>
-                        <div class="wp-dropdown">
-                            <a href="{{ locale_route('products') }}">{{ __('ui.cta.all_products') }}</a>
-                            @foreach ($productsNav as $navProduct)
-                                <a href="{{ locale_route('product', $navProduct) }}">{{ $navProduct->getTranslation('name', $locale) }}</a>
-                            @endforeach
-                        </div>
-                    </li>
-                    <li><a href="{{ locale_route('services') }}">{{ __('ui.nav.services') }}</a></li>
-                    <li><a href="{{ locale_route('gallery') }}">{{ __('ui.nav.gallery') }}</a></li>
-                    <li><a href="{{ locale_route('articles') }}">{{ __('ui.nav.articles') }}</a></li>
-                    <li><a href="{{ locale_route('clients') }}">{{ __('ui.nav.clients') }}</a></li>
-                    <li><a href="{{ locale_route('contact') }}" class="wp-nav-cta">{{ __('ui.nav.contact') }}</a></li>
-                </ul>
-
-                <a href="{{ locale_route('articles') }}" class="wp-search" aria-label="{{ __('ui.nav.articles') }}">
-                    <x-tf-icon name="tf-ti-search" class="size-[18px]" />
-                </a>
             </div>
         </div>
     </header>

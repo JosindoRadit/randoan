@@ -24,7 +24,6 @@
                 <img src="{{ asset('/images/foto-3-1-2048x1453.jpg') }}" alt="" fetchpriority="high">
             </div>
             <div class="rh-hero-scrim"></div>
-            <div class="rh-mosaic" data-mosaic aria-hidden="true"></div>
 
             <div class="rh-wrap rh-hero-body">
                 <h1 id="rh-hero-title" class="rh-hero-title">
